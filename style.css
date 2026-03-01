@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
+
+* {
+  box-sizing: border-box; /* Sangat penting agar padding tidak merusak ukuran elemen */
+  transition: all 0.3s ease-in-out;
+}
+
+body {
+  background: #6c63ff;
+  display: flex; /* Menggunakan flexbox lebih aman untuk rata tengah di semua layar */
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Menggunakan min-height agar tidak terpotong saat di-scroll */
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  color: #fff;
+  padding: 1.5rem; /* Memberi jarak aman dari tepi layar HP */
+}
+
+.card {
+  background: #fdfdfd;
+  border-radius: 12px; /* Dibuat sedikit lebih membulat agar modern */
+  min-height: 60vh; /* Menggunakan min-height agar fleksibel mengikuti isi konten */
+  height: auto;
+  width: 100%;
+  max-width: 400px; /* Lebar maksimal untuk HP */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2em 1.5em;
+  overflow: hidden;
+}
+
+img.birthday {
+  width: 100%;
+  max-width: 200px; /* Ukuran ideal untuk orientasi potret di HP */
+  height: auto; /* Menjaga proporsi gambar (aspect ratio) */
+  margin-bottom: 1rem;
+}
+
+.text {
+  width: 100%;
+  color: #333;
+}
+
+.muted {
+  opacity: 0.8;
+  font-size: 0.9em;
+}
+
+.space {
+  height: 50px; /* Dikecilkan sedikit untuk HP */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body.play-music {
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* =========================================
+   MEDIA QUERIES UNTUK TABLET & DESKTOP
+   ========================================= */
+@media only screen and (min-width: 768px) {
+  .card {
+    max-width: 800px; /* Melebar saat di layar besar */
+    flex-direction: row-reverse; /* Gambar dan teks bersebelahan */
+    padding: 3em;
+    justify-content: space-around;
+  }
+
+  img.birthday {
+    max-width: 45%; /* Gambar mengambil porsi sebelah kanan/kiri */
+    margin-bottom: 0;
+  }
+
+  .text {
+    width: 50%;
+    text-align: left; /* Teks rata kiri agar lebih rapi saat bersebelahan */
+  }
+
+  .space {
+    height: 100px;
+  }
+}
+
+/* =========================================
+   MEDIA QUERIES UNTUK HP MODE LANDSCAPE
+   ========================================= */
+@media only screen and (max-height: 500px) and (orientation: landscape) {
+  .card {
+    flex-direction: row-reverse;
+    min-height: 80vh;
+    padding: 1em;
+  }
+
+  img.birthday {
+    max-width: 150px;
+    margin-bottom: 0;
+  }
+}
+
+/* Styling untuk layar pembuka */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #6c63ff; /* Warna menyesuaikan background body kamu */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#open-btn {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: "Open Sans", sans-serif;
+  color: #6c63ff;
+  background-color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+#open-btn:hover {
+  transform: scale(1.05); /* Efek membesar saat disentuh */
+}
+
+/* Styling untuk kepingan kertas confetti */
+.confetti {
+  position: fixed;
+  top: -50px; /* Mulai dari atas layar */
+  width: 10px; /* Ukuran kepingan */
+  height: 10px; /* Ukuran kepingan */
+  border-radius: 4px; /* Sedikit membulat agar lebih alami */
+  z-index: 10000; /* Pastikan di depan semua elemen termasuk .card */
+  pointer-events: none; /* Biar tidak mengganggu saat diklik */
+  animation: fall 3s linear infinite; /* Panggil animasi jatuh */
+}
+
+/* Animasi jatuh yang halus dan melengkung */
+@keyframes fall {
+  0% {
+    transform: translateY(0vh) translateX(0vw) rotate(0deg); /* Mulai di atas */
+    opacity: 1; /* Penuh warnanya */
+  }
+  20% {
+    transform: translateY(20vh) translateX(-3vw) rotate(180deg); /* Berayun ke kiri */
+  }
+  40% {
+    transform: translateY(40vh) translateX(3vw) rotate(360deg); /* Berayun ke kanan */
+  }
+  60% {
+    transform: translateY(60vh) translateX(-2vw) rotate(540deg); /* Berayun ke kiri lagi */
+  }
+  80% {
+    transform: translateY(80vh) translateX(2vw) rotate(720deg); /* Berayun ke kanan lagi */
+    opacity: 1; /* Masih terlihat jelas */
+  }
+  100% {
+    transform: translateY(100vh) translateX(0vw) rotate(900deg); /* Sampai ke bawah */
+    opacity: 0; /* Perlahan memudar saat sampai di bawah */
+  }
+}
